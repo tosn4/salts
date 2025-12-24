@@ -1,0 +1,62 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="form">
+      <img class="icon" src="/images/saltsicon.svg" alt="Icon" />
+      <h1>Login</h1>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        placeholder="Username or Email"
+        autocomplete="off"
+        required
+      />
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Password"
+        autocomplete="off"
+        required
+      />
+      <button onclick="login()" id="submit" type="submit" class="submit">
+        Login
+      </button>
+      <p>Don't have an account yet? <a href="/signup">Sign up</a> here!</p>
+    </div>
+  </body>
+  <script>
+    async function login() {
+      var button = document.getElementById("submit");
+      button.innerHTML =
+        '<img style="height:30px" src="/images/saltshaker.gif">';
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const response = await fetch("/login", {
+        body: new URLSearchParams({ username: username, password: password }),
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        method: "post",
+      });
+      const data = await response.json();
+      if (data.success == false) {
+        alert(data.error);
+        button.innerHTML = "Login";
+      } else {
+        document.cookie = `TOKEN=${data.token}`;
+        window.location.replace("/edit");
+      }
+    }
+  </script>
+</html>

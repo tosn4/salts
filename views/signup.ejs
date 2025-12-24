@@ -1,0 +1,71 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign up</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="form">
+      <img class="icon" height="100px" src="/images/saltsicon.svg" />
+      <h1>Sign up</h1>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        placeholder="Username"
+        autocomplete="off"
+        required
+      />
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Email"
+        autocomplete="off"
+        required
+      />
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Password"
+        autocomplete="off"
+        required
+      />
+      <button onclick="signup()" id="submit" type="submit" class="submit">
+        Join salts!
+      </button>
+      <p>Already have an account? <a href="/login">Login</a> here!</p>
+    </div>
+  </body>
+  <script>
+    async function signup() {
+      var button = document.getElementById("submit");
+      button.innerHTML =
+        '<img style="height:30px" src="/images/saltshaker.gif">';
+      const username = document.getElementById("username").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const response = await fetch("/signup", {
+        body: new URLSearchParams({
+          username: username,
+          email: email,
+          password: password,
+        }),
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        method: "post",
+      });
+      const data = await response.json();
+      if (data.success == false) {
+        alert(data.error);
+        button.innerHTML = "Join salts!";
+      } else {
+        alert("Success! Welcome to salts.");
+        window.location.replace("/login");
+      }
+    }
+  </script>
+</html>

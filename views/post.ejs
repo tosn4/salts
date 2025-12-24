@@ -1,0 +1,68 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="form">
+      <img class="icon" height="100px" src="/images/saltsicon.svg" />
+      <h1>Make a post</h1>
+      <input
+        type="text"
+        id="content"
+        name="conent"
+        placeholder="Content"
+        autocomplete="off"
+        required
+      />
+      <button onclick="post()" id="submit" type="submit" class="submit">
+        Post
+      </button>
+    </div>
+  </body>
+  <script>
+    async function post() {
+      var button = document.getElementById("submit");
+      button.innerHTML =
+        '<img style="height:30px" src="/images/saltshaker.gif">';
+
+      const content = document.getElementById("content").value;
+
+      function getCookieValue(name) {
+        const cookies = document.cookie.split("; ");
+        for (const cookie of cookies) {
+          const [cookieName, cookieValue] = cookie.split("=");
+          if (cookieName === "TOKEN") {
+            return cookieValue;
+          }
+        }
+        return null;
+      }
+
+      const token = getCookieValue("TOKEN");
+
+      const response = await fetch("/post", {
+        body: new URLSearchParams({
+          token: token || "",
+          content: content,
+        }),
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        method: "post",
+      });
+
+      const data = await response.json();
+
+      if (data.success == false) {
+        alert(data.error);
+        button.innerHTML = "Submit changes";
+      } else {
+        alert("Successfully made a post.");
+        location.reload();
+      }
+    }
+  </script>
+</html>
